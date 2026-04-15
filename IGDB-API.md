@@ -1,0 +1,1 @@
+API to query IGDB API, we need an API token from here.
