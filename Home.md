@@ -4,6 +4,18 @@ The existing VuFind search is built for books, as such it sometimes fails on gam
 
 The goal of the enriched-games-catalog project is to take our existing records, and add enriched metadata using the [Internet Games Database](https://www.igdb.com/) (hereby referred to as IGDB).
 
+# How it works
+
+We take our existing collection of games at the DMC, we take the title, and we use machine learning to match the platform and edition field to a standardized platform id from IGDB. (For example, ID 9 is PlayStation 3, all our playstation 3 games should have an IGDB platform id of 9 - we have to use machine learning for resilience to typos and noise).
+
+We then take the titles and alternative titles for the game, and search IGDB for every candidate tile made for our platform id, we scope it so that that the results from IGDB are relevant.
+
+We can get hundreds of potential IGDB games across our candidate tiles, we use machine learning to find the game whose title matches our candidates most closely.
+
+When we have a match to an IGDB entry, we take its metadata and id, and store it in our database. Our website can query the database and use additional fields from IGDB - for example, a cover image, game genre, potentially in the future splitscreen compatibility.
+
+We are using machine learning to guess a platform and matching IGDB entry, if the guess breaks or fails, there is a backend view reserved for DMC staff where they can manually edit and match the data.
+
 # Diagram
 
 ```mermaid
@@ -60,5 +72,6 @@ flowchart LR
     DB --- NextAPI
     NextAPI --- Web
 ```
+
 > [!note]
 > This diagram shows the broad strokes indicated components within services and their interactions with one another, read subpages for detailed information on how to use them and how they work.
