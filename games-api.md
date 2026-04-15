@@ -1,1 +1,0 @@
-Python script that does the logical work of matching games.
