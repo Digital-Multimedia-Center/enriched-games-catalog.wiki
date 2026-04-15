@@ -1,0 +1,1 @@
+Next.js frontend for patrons to view and query our database. Uses shadcn UI library.
