@@ -61,4 +61,4 @@ flowchart LR
     NextAPI --- Web
 ```
 > [!note]
-> This is a rough sketch, please read subpages for detailed information on how resources are used
+> This diagram shows the broad strokes indicated components within services and their interactions with one another, read subpages for detailed information on how to use them and how they work.
