@@ -1,9 +1,9 @@
-[[Home]]
+* [[Home]]
 
 ## Services
 
-[[games-api]]
-[[mongodb]]
-[[catalog-viewer]]
-[[IGDB API]]
-[[MSU API]]
+* [[games-api]]
+* [[mongodb]]
+* [[catalog-viewer]]
+* [[IGDB API]]
+* [[MSU API]]
