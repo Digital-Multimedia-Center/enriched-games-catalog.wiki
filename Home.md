@@ -1,8 +1,22 @@
 # Introduction
 
-The existing VuFind search is built for books, as such it sometimes fails on games searches. For example, the search `PS2 Games`; results include `Psychonauts 2`, `Resident evil 2`, `It takes 2`. Patrons desire to browse the video game stack the same way they can for books so that if they don't have a title in mind they can browse for one and let inspiration strike. It is to address these pain points that the enriched-games-catalog project exists.
+The MSU Library's video game collection is currently housed in **closed stacks**, preventing patrons from the physical browsing experience available with literary media. While the existing **VuFind** and **Bento** search systems are optimized for books, they fail to meet the specific requirements of a 1,200+ item game collection. 
 
-The goal of the enriched-games-catalog project is to take our existing records, and add enriched metadata using the [Internet Games Database](https://www.igdb.com/) (hereby referred to as IGDB).
+## Challenges of the Current System
+
+* **Search Noise:** Platform-specific queries are processed as general keywords. A search for `PS2 Games` erroneously returns titles like `Psychonauts 2` or `It Takes Two` because the system doesn't distinguish between a platform name and a title numeral.
+* **Lack of Visual Context:** Patrons cannot view cover art before checkout. For a medium where edition and platform are often confirmed visually, the absence of images makes online browsing unintuitive.
+* **Limited Datapoints:** Genres or Total Number of Players aren't a part of each item's catalog entry. Sometimes they are like "how many players are supported locally vs online" but it's in the MARC 500 field which is relatively noisy (often multiple entries per item, covering anything from the catalog record’s original source to where one can find a user manual)
+* **Controlled Vocabulary Barriers:** Existing systems often miss colloquial terms like "FPS" or "RPG," relying strictly on library subject headings like "Shooting" or "Role-playing."
+
+### The Solution: Enriched Games Catalog
+
+The **Enriched Games Catalog** project bridges the gap between traditional library records and modern gaming needs. By comparing and combining internal catalog data with metadata from the **Internet Games Database (IGDB)**, this tool provides:
+
+* **Visual Browsing:** High-fidelity cover art to simulate a physical browsing experience.
+* **Precise Filtering:** Dedicated facets for platform, genre, and multiplayer modes (e.g., local vs. online, split-screen) that go beyond standard MARC data.
+* **Data Correction:** Automated supplement of library records to correct input errors (e.g., "ninetendo") and map colloquial search terms to formal library data.
+* **At-a-Glance Descriptions:** Summary pages that prioritize platform and hardware requirements to ensure immediate usability for the patron.
 
 # How it works
 
