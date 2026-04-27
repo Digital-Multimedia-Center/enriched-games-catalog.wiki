@@ -9,7 +9,7 @@ The MSU Library's video game collection is currently housed in **closed stacks**
 * **Limited Datapoints:** Genres or Total Number of Players aren't a part of each item's catalog entry. Sometimes they are like "how many players are supported locally vs online" but it's in the MARC 500 field which is relatively noisy (often multiple entries per item, covering anything from the catalog record’s original source to where one can find a user manual)
 * **Controlled Vocabulary Barriers:** Existing systems often miss colloquial terms like "FPS" or "RPG," relying strictly on library subject headings like "Shooting" or "Role-playing."
 
-### The Solution: Enriched Games Catalog
+## The Solution: Enriched Games Catalog
 
 The **Enriched Games Catalog** project bridges the gap between traditional library records and modern gaming needs. By comparing and combining internal catalog data with metadata from the **Internet Games Database (IGDB)**, this tool provides:
 
@@ -20,17 +20,31 @@ The **Enriched Games Catalog** project bridges the gap between traditional libra
 
 # How it works
 
-We take our existing collection of games at the DMC, we take the title, and we use machine learning to match the platform and edition field to a standardized platform id from IGDB. (For example, ID 9 is PlayStation 3, all our playstation 3 games should have an IGDB platform id of 9 - we use machine learning for resilience to typos and noise).
+We use machine learning and leverage our internal metadata to match items to thorough, consistently styled and peer reviewed entries on IGDB. The core logic for item matching is done in the [[games-api]] service. This service queries the `MSU Catalog API` for all items tagged with "video game" as a genre and then uses the OAI API to fetch all relevant information (see schema in `MongoDB` for details and MARC fields).
 
-We then take the titles and alternative titles for the game, and search IGDB for every candidate tile and filter by the platform id that we ascertained. Without filtering to specific platforms there are too many results from the IGDB API and too much noise. We can get hundreds of potential IGDB games across our candidate titles, we use machine learning to find the game whose title matches our candidates most closely. There are 2 points of failure
-1) Machine learning doesn't correctly find platform id, this can happen when our data internally has a typo or is mislabelled
-2) Title mismatch, the machine learning model doesn't appropriately match our internal title + alternative title to all the results it received
+IGDB keeps a database of platforms with unique platform IDs, given an entry from our DMC collection, we first use machine learning to match the `platform` / `edition` field to a platform from IGDB.
 
-There is an admin page, where an administrator can manually go in, and link games to the correct IGDB ID, and edit metadata.
+Then, for all entries we will query the [[IGDB-API]] with a query that has entries from `title` and `alternative_title` and filter by games available on the `platform-id` that we imputed with machine learning. The title that represents our game can be a combination of both, for example a game with:
 
-When we have a match to an IGDB entry, we take its metadata and id, and store it in our database. Our website can query the database and use additional fields from IGDB - for example, a cover image, game genre, potentially in the future split-screen compatibility.
+```
+title : ghost of tsushima
+alternative_title : game of the year edition
+```
 
-We are using machine learning to guess a platform and matching IGDB entry, if the guess breaks or fails, there is a backend view reserved for DMC staff where they can manually edit and match the data.
+We will query each entry, and IGDB can return hundreds of items for each search, so given all of our potential matches, we use machine learning to find the closest match and link the IGDB ID to our folio entry.
+
+**Failure Modes**
+The automated process has two primary points of failure:
+
+- Resolution Error: Typos or mislabeling in source data lead to incorrect platform mapping.
+- Ranking Error: The ML model fails to distinguish between high-similarity title candidates.
+
+**Administrative Override**
+A dedicated staff-facing interface allows for manual intervention. Administrators can:
+
+- Manually link library records to correct IGDB IDs.
+- Edit metadata for records with low-confidence scores.
+- Correct erroneous automated matches.
 
 # Diagram
 
@@ -90,4 +104,6 @@ flowchart LR
 ```
 
 > [!note]
-> This diagram shows the broad strokes indicated components within services and their interactions with one another, read subpages for detailed information on how to use them and how they work.
+> This diagram broadly shows how the services interact with each other, please read the dedicated subpage for detailed information
+
+
