@@ -20,7 +20,7 @@ The **Enriched Games Catalog** project bridges the gap between traditional libra
 
 # How it works
 
-We use machine learning and leverage our internal metadata to match items to thorough, consistently styled and peer reviewed entries on IGDB. The core logic for item matching is done in the [[games-api]] service. This service queries the `MSU Catalog API` for all items tagged with "video game" as a genre and then uses the OAI API to fetch all relevant information (see schema in `MongoDB` for details and MARC fields).
+We use machine learning and leverage our internal metadata to match items to thorough, consistently styled and peer reviewed entries on IGDB. The core logic for item matching is done in the [games-api](https://github.com/Digital-Multimedia-Center/enriched-games-catalog/wiki/games%E2%80%90api) service. This service queries the `MSU Catalog API` for all items tagged with "video game" as a genre and then uses the OAI API to fetch all relevant information (see schema in `MongoDB` for details and MARC fields).
 
 IGDB keeps a database of platforms with unique platform IDs, given an entry from our DMC collection, we first use machine learning to match the `platform` / `edition` field to a platform from IGDB.
 
@@ -49,7 +49,7 @@ A dedicated staff-facing interface allows for manual intervention. Administrator
 # Services
 
 [[games-api]] : microservice scheduled to run once every day to update the internal database with new items and new matches to IGDB
-[[catalog-viewer]] : frontend made for patrons to browse the collection
+[catalog-viewer](https://github.com/Digital-Multimedia-Center/enriched-games-catalog/wiki/catalog%E2%80%90viewer) : frontend made for patrons to browse the collection
 [[admin-panel]] : admin control page to manually fix erroneous entries
 [[mongodb]] : database
 `mongoexpress` : utility to visually inspect collection
